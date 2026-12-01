@@ -1,0 +1,447 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pony Bone Academy 🦄</title>
+<style>
+:root{--pink:#ffb6e1;--purple:#c9a7ff;--blue:#a7d8ff;--mint:#b8f2d0;--yellow:#fff3a7;--deep:#7a3fa0;--good:#2e9e5b;--bad:#e8457a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS","Comic Sans MS",sans-serif;background:linear-gradient(180deg,#fff0fa,#f0e8ff 50%,#e8f6ff);color:#4a2a5a;min-height:100vh}
+header{background:linear-gradient(90deg,#ff9ad5,#ffd59a,#fff59a,#a8f0b8,#9ad5ff,#c49aff);padding:18px;text-align:center;box-shadow:0 4px 12px rgba(122,63,160,.25)}
+header h1{margin:0;font-size:2rem;color:#fff;text-shadow:2px 2px 0 var(--deep)}
+header p{margin:6px 0 0;color:var(--deep);font-weight:bold}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}
+nav button,.btn{border:none;border-radius:999px;padding:9px 16px;font:inherit;font-weight:bold;cursor:pointer;background:var(--purple);color:#fff;box-shadow:0 3px 0 var(--deep);transition:transform .1s}
+nav button:hover,.btn:hover{transform:translateY(-2px)}
+nav button.active{background:var(--deep)}
+.btn.reset{background:var(--bad);box-shadow:0 3px 0 #a02a55}
+.btn.small{padding:6px 12px;font-size:.85rem}
+main{max-width:1050px;margin:0 auto;padding:0 14px 40px}
+section{display:none;background:#fff;border-radius:24px;padding:20px;border:4px solid var(--pink);box-shadow:0 6px 18px rgba(201,167,255,.4)}
+section.active{display:block}
+.mascot{display:flex;gap:12px;align-items:center;background:var(--yellow);border-radius:18px;padding:10px 14px;margin-bottom:14px}
+.mascot .face{font-size:2.4rem}
+.scorebar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.card{border:3px dashed var(--purple);border-radius:18px;padding:14px;margin:12px 0;background:#fdf7ff}
+.card h3{margin:0 0 10px;font-size:1.05rem}
+.options{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:3px solid var(--purple);background:#fff;border-radius:14px;padding:8px 14px;font:inherit;cursor:pointer;color:#4a2a5a}
+.opt:hover:not(:disabled){background:var(--blue)}
+.opt.right{background:var(--mint);border-color:var(--good)}
+.opt.wrong{background:#ffd6e3;border-color:var(--bad);text-decoration:line-through}
+.feedback{margin-top:8px;font-weight:bold;min-height:1.2em}
+.feedback.good{color:var(--good)}.feedback.bad{color:var(--bad)}
+.src{font-size:.8rem;color:#8a6a9a;margin-top:6px}
+.hidden{display:none}
+.map-wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center}
+svg .bone{stroke:#c9a7ff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;fill:none}
+svg .hot{fill:var(--pink);stroke:var(--deep);stroke-width:3;cursor:pointer;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.lab{display:grid;grid-template-columns:1fr 280px;gap:16px}
+@media(max-width:760px){.lab{grid-template-columns:1fr}}
+.zoom-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.stage{position:relative;overflow:auto;border:3px solid var(--blue);border-radius:18px;height:480px;padding:10px;background:repeating-linear-gradient(45deg,#f6fbff,#f6fbff 12px,#eef6ff 12px,#eef6ff 24px)}
+.diagram{width:30em;margin:0 auto;transition:font-size .25s}
+.orient{display:flex;justify-content:space-between;font-size:.7em;color:#8a6a9a;margin-bottom:.3em}
+.row{display:flex;gap:.3em;margin:.3em 0}
+.spacer{flex:1}
+.b{min-height:2.8em;border-radius:1em;background:#fffaf0;border:.15em solid #d9c7a8;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.62em;padding:.2em;cursor:pointer}
+.zone{border:.18em dashed var(--purple);background:#fff;font-weight:bold;color:var(--deep)}
+.zone.hover{background:var(--blue)}
+.zone.correct{background:var(--mint);border-style:solid;border-color:var(--good)}
+.zone.shake{animation:shake .4s;background:#ffd6e3}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:10px;border:3px dashed var(--pink);border-radius:16px;min-height:60px;background:#fff7fc}
+.chip{background:var(--purple);color:#fff;border-radius:999px;padding:6px 12px;cursor:grab;font-size:.9rem;user-select:none}
+.chip.selected{background:var(--deep);outline:3px solid var(--yellow)}
+.facts{background:#f3fff8;border:3px solid var(--mint);border-radius:16px;padding:12px;margin-top:10px;font-size:.92rem}
+.note{font-size:.8rem;color:#8a6a9a}
+</style>
+</head>
+<body>
+<header>
+  <h1>🦄 Pony Bone Academy 🌈</h1>
+  <p>Skeletal System Study Quest: bone types, sizes &amp; features!</p>
+</header>
+
+<nav>
+  <button data-tab="map" class="active">🗺️ Skeleton Map</button>
+  <button data-tab="types">🦴 Bone Types</button>
+  <button data-tab="features">⭐ Size &amp; Features</button>
+  <button data-tab="hand">✋ Hand Zoom</button>
+  <button data-tab="foot">🦶 Foot Zoom</button>
+  <button class="btn reset" id="resetAll">🔄 Reset All Tests</button>
+</nav>
+
+<main>
+  <!-- MAP -->
+  <section id="map" class="active">
+    <div class="mascot"><span class="face">🦄</span><div><b>Professor Sparklehoof:</b> Welcome, little anatomist! Tap a glowing spot to zoom into the hand or foot, or pick a quiz up top.</div></div>
+    <div class="map-wrap">
+      <svg viewBox="0 0 200 400" width="230" role="img" aria-label="Skeleton map">
+        <circle class="bone" cx="100" cy="38" r="26"/>
+        <line class="bone" x1="100" y1="66" x2="100" y2="205"/>
+        <line class="bone" x1="62" y1="84" x2="138" y2="84"/>
+        <path class="bone" d="M78 104 Q100 94 122 104 M76 124 Q100 114 124 124 M80 144 Q100 134 120 144"/>
+        <polyline class="bone" points="62,84 48,150 38,212"/>
+        <polyline class="bone" points="138,84 152,150 162,212"/>
+        <path class="bone" d="M76 200 Q100 228 124 200"/>
+        <polyline class="bone" points="86,214 80,295 76,362"/>
+        <polyline class="bone" points="114,214 120,295 124,362"/>
+        <circle class="hot" cx="36" cy="230" r="13" onclick="showTab('hand')"><title>Zoom into the hand</title></circle>
+        <circle class="hot" cx="164" cy="230" r="13" onclick="showTab('hand')"><title>Zoom into the hand</title></circle>
+        <circle class="hot" cx="72" cy="378" r="13" onclick="showTab('foot')"><title>Zoom into the foot</title></circle>
+        <circle class="hot" cx="128" cy="378" r="13" onclick="showTab('foot')"><title>Zoom into the foot</title></circle>
+      </svg>
+      <div style="max-width:420px">
+        <h2>🌟 Quick Bone Facts</h2>
+        <ul>
+          <li>There are <b>5 types</b> of bones: flat, long, short, irregular, and sesamoid.</li>
+          <li>The <b>femur</b> is the longest bone in the body.</li>
+          <li>The skull is made of <b>22 bones</b>.</li>
+          <li>✋ Hand: <b>8 carpals</b>, <b>5 metacarpals</b>, <b>14 phalanges</b>.</li>
+          <li>🦶 Foot: <b>7 tarsals</b>, <b>5 metatarsals</b>, <b>14 phalanges</b>.</li>
+        </ul>
+        <button class="btn" onclick="showTab('hand')">✋ Zoom: Hand</button>
+        <button class="btn" onclick="showTab('foot')">🦶 Zoom: Foot</button>
+        <p class="note">Diagrams are simplified study schematics, not to scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZZES -->
+  <section id="types">
+    <div class="mascot"><span class="face">🦄</span><div><b>Twinkle Tibia:</b> Which of the 5 bone types is each bone? Wrong answers get crossed out, so just try again!</div></div>
+    <div class="scorebar"><b id="typesScore"></b><button class="btn reset" onclick="buildQuiz('types')">🔄 Reset This Test</button></div>
+    <div id="typesQuiz"></div>
+  </section>
+
+  <section id="features">
+    <div class="mascot"><span class="face">🐴</span><div><b>Captain Calcaneus:</b> Test your knowledge of bone sizes, numbers, and special features!</div></div>
+    <div class="scorebar"><b id="featuresScore"></b><button class="btn reset" onclick="buildQuiz('features')">🔄 Reset This Test</button></div>
+    <div id="featuresQuiz"></div>
+  </section>
+
+  <!-- LABS (filled in by JavaScript) -->
+  <section id="hand"></section>
+  <section id="foot"></section>
+</main>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const shuffle = arr => { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const CHEERS = ["🌈 Yay, you got it!","✨ Sparkly smart!","🦄 Hoof-bump! Correct!","⭐ Magical work!","💖 Pony-tastic!"];
+const OOPS = ["💜 Oopsie!","🌧️ Not quite!","🦄 Almost, friend!","🍭 Close, but no candy!"];
+
+/* ---------- sources shown in the app ---------- */
+const VB  = 'Visible Body: "Types of Bones"';
+const TH  = 'TeachMeAnatomy: "Bones of the Hand"';
+const TF  = 'TeachMeAnatomy: "Bones of the Foot"';
+const GEN = 'General anatomy knowledge (double-check with your textbook)';
+
+/* ---------- quiz data ---------- */
+const TYPES = ['Long','Short','Flat','Irregular','Sesamoid'];
+const Q = (q,options,answer,explain,hint,src) => ({q,options,answer,explain,hint,src});
+const T = (q,answer,explain,hint) => Q(q,TYPES,answer,explain,hint,VB);
+
+const QUIZZES = {
+  types: [
+    T("What type of bone is the femur?","Long","Long bones are longer than they are wide and support weight and movement.","Compare its length to its width."),
+    T("What type of bone is the patella (kneecap)?","Sesamoid","Sesamoid bones are embedded in tendons and protect them from stress and wear.","It sits inside a tendon."),
+    T("What type of bone is the parietal bone of the skull?","Flat","Flat skull bones shield the brain like a shield.","Its job is to act like a shield."),
+    T("What type of bone is a vertebra?","Irregular","Vertebrae have complex shapes that protect the spinal cord.","Its shape doesn't fit any other category."),
+    T("What type of bone is the scaphoid (a wrist carpal)?","Short","Carpals are short bones, about as long as they are wide.","Wrist and ankle bones are cube-like."),
+    T("What type of bone is the talus (an ankle tarsal)?","Short","Tarsals are short bones that give stability and some movement.","Wrist and ankle bones are cube-like."),
+    T("What type of bone is the sternum?","Flat","The sternum and ribs are flat bones that protect the heart and lungs.","It protects the heart."),
+    T("Metacarpals are small, but what type of bone are they?","Long","Even small bones are 'long' if they are longer than they are wide!","Size doesn't matter. Shape does!"),
+    T("What type of bone are the ribs?","Flat","Ribs are flat bones of the thoracic cage.","They form a protective cage."),
+    T("What type of bones are the phalanges of the fingers and toes?","Long","Phalanges are long bones, even though they're tiny.","Longer than wide?"),
+    T("What type of bone is the humerus?","Long","The humerus is a long bone of the upper limb.","It's in the upper arm."),
+    T("Which type of bone is about as long as it is wide (cube-shaped)?","Short","Short bones are cube-shaped, like carpals and tarsals.","Think wrist and ankle."),
+    T("Which type of bone is embedded in tendons?","Sesamoid","Sesamoid bones are small, round, and found in tendons of the hands, knees, and feet.","The kneecap is one."),
+    T("Which type mainly protects organs and gives large areas for muscle attachment?","Flat","Flat bones act like shields and anchor muscles.","Skull, ribs, sternum.")
+  ],
+  features: [
+    Q("What is the longest bone in the body?",["Femur","Tibia","Humerus","Fibula"],"Femur","The femur (thigh bone) is the longest bone.","It's in the thigh.",VB),
+    Q("How many bones make up the skull?",["8","14","22","30"],"22","The skull is made up of 22 bones.","More than 20!",VB),
+    Q("How many carpal bones are in the wrist?",["5","7","8","10"],"8","There are 8 carpals in two rows of four.","Two rows of four.",TH),
+    Q("How many tarsal bones are in the foot?",["5","7","8","12"],"7","There are 7 tarsals.","One fewer than the carpals.",TF),
+    Q("How many phalanges does the thumb have?",["1","2","3","4"],"2","The thumb has a proximal and a distal phalanx. The other fingers have 3.","The thumb is missing the middle one.",TH),
+    Q("How many phalanges does the great (big) toe have?",["1","2","3","4"],"2","The great toe has only proximal and distal phalanges.","Just like the thumb.",TF),
+    Q("Which is the largest tarsal bone and forms the heel?",["Talus","Calcaneus","Cuboid","Navicular"],"Calcaneus","The calcaneus is the largest tarsal and forms the heel.","Heel bone!",TF),
+    Q("Which tarsal is most superior, transmits body weight, and has NO muscles attached?",["Talus","Calcaneus","Cuboid","Medial cuneiform"],"Talus","The talus sits on top and has no muscle attachments.","It sits right under the tibia.",TF),
+    Q("Which foot bone is named for being shaped like a boat?",["Navicular","Cuboid","Medial cuneiform","Calcaneus"],"Navicular","Navicular means boat-shaped!","Think 'navy'.",TF),
+    Q("Which wedge-shaped bones help form the transverse arch of the foot?",["Cuneiforms","Metatarsals","Phalanges","Carpals"],"Cuneiforms","The three cuneiforms are wedge-shaped.","'Cuneus' means wedge.",TF),
+    Q("Which carpal bone has a 'hook' on its palmar surface?",["Hamate","Capitate","Lunate","Trapezium"],"Hamate","The hook of hamate is a palmar projection.","Distal row, little-finger side.",TH),
+    Q("Which carpal is most commonly fractured, often by falling on an outstretched hand?",["Scaphoid","Pisiform","Hamate","Triquetrum"],"Scaphoid","Scaphoid fractures cause tenderness in the anatomical snuffbox.","Thumb side of the proximal row.",TH),
+    Q("Which carpal is a sesamoid bone formed within the flexor carpi ulnaris tendon?",["Pisiform","Scaphoid","Trapezoid","Lunate"],"Pisiform","The pisiform forms within a tendon, which makes it a sesamoid bone.","Pea-shaped!",TH),
+    Q("Metacarpal V belongs to which digit?",["Thumb","Index finger","Ring finger","Little finger"],"Little finger","Metacarpals are numbered I (thumb) to V (little finger).","Count from the thumb.",TH),
+    Q("A 'boxer's fracture' affects which part of which bone?",["Neck of the 5th metacarpal","Base of the 1st metacarpal","Scaphoid","Calcaneus"],"Neck of the 5th metacarpal","It is usually caused by a clenched fist striking a hard object.","Punching with the pinky side.",TH),
+    Q("Which tendon attaches to the calcaneal tuberosity?",["Achilles tendon","Fibularis longus","Tibialis anterior","Flexor carpi ulnaris"],"Achilles tendon","The Achilles tendon attaches to the back of the heel.","Famous heel tendon!",TF),
+    Q("What are the parts of each metacarpal and phalanx?",["Base, shaft, head","Head, body, tail","Crown, root, neck","Arch, wing, spine"],"Base, shaft, head","Each has a base, a shaft, and a head.","Think of a long stick with a knob.",TH),
+    Q("Which tarsal has a groove for the fibularis longus tendon?",["Cuboid","Talus","Navicular","Intermediate cuneiform"],"Cuboid","The cuboid's plantar surface has a groove for fibularis longus.","Lateral, cube-shaped.",TF),
+    Q("Which region of the foot contains the talus and calcaneus?",["Hindfoot","Midfoot","Forefoot","Toes"],"Hindfoot","Hindfoot = talus and calcaneus. Midfoot = navicular, cuboid, cuneiforms. Forefoot = metatarsals and phalanges.","The back of the foot.",TF),
+    Q("About how many bones are in the adult human skeleton?",["106","206","306","350"],"206","Adults have about 206 bones. (About 350 is the approximate number of joints!)","Just over 200.",GEN)
+  ]
+};
+
+/* ---------- quiz engine ---------- */
+const quizState = {};
+function buildQuiz(key){
+  const box = $(key+'Quiz'); box.innerHTML='';
+  quizState[key] = {total:QUIZZES[key].length, done:0, firstTry:0};
+  shuffle(QUIZZES[key]).forEach((q,i)=>{
+    const card = document.createElement('div'); card.className='card';
+    card.innerHTML = `<h3>${i+1}. ${q.q}</h3><div class="options"></div><div class="feedback"></div><div class="src hidden">📚 ${q.src}</div>`;
+    const opts = card.querySelector('.options'), fb = card.querySelector('.feedback');
+    let missed = false;
+    shuffle(q.options).forEach(opt=>{
+      const b = document.createElement('button'); b.className='opt'; b.textContent=opt;
+      b.onclick = ()=>{
+        if(opt===q.answer){
+          b.classList.add('right');
+          opts.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+          fb.className='feedback good'; fb.textContent = pick(CHEERS)+' '+q.explain;
+          card.querySelector('.src').classList.remove('hidden');
+          quizState[key].done++; if(!missed) quizState[key].firstTry++;
+          updateQuiz(key);
+        } else {
+          missed = true; b.classList.add('wrong'); b.disabled = true;
+          fb.className='feedback bad'; fb.textContent = `${pick(OOPS)} "${opt}" isn't right. Hint: ${q.hint} Try again!`;
+        }
+      };
+      opts.appendChild(b);
+    });
+    box.appendChild(card);
+  });
+  updateQuiz(key);
+}
+function updateQuiz(key){
+  const s = quizState[key];
+  $(key+'Score').textContent = s.done===s.total
+    ? `🎉 All done! ${s.firstTry}/${s.total} correct on the first try. You're a bone-a-fide superstar! 🌈`
+    : `⭐ ${s.done}/${s.total} answered • ${s.firstTry} on the first try`;
+}
+
+/* ---------- drag-and-drop lab data ---------- */
+const z=(id,f=1)=>({z:id,f}), d=(t,f=1)=>({d:t,f}), S=(f=1)=>({s:true,f});
+const B=(label,hint,info)=>({label,hint,info});
+
+const LABS = {
+  hand: {
+    title:"✋ Hand Zoom", face:"🦄", name:"Rainbow Radius",
+    left:"👍 Thumb side", right:"Little-finger side 🤙", src:TH,
+    general:"<b>Phalanges:</b> The thumb has 2 (proximal and distal). The other fingers have 3 (proximal, middle, distal). Each phalanx has a base, shaft, and head. The <b>radius</b> is on the thumb side of the forearm.",
+    regions:{"🔍 Wrist (carpals)":"capitate","🔍 Palm (metacarpals)":"mc3","🔍 Fingers":"h_middle"},
+    rows:[
+      [S(), d("Distal"), z("h_distal"), d("Distal"), d("Distal")],
+      [d("Distal"), d("Middle"), z("h_middle"), d("Middle"), d("Middle")],
+      [d("Proximal"), d("Proximal"), z("h_proximal"), d("Proximal"), d("Proximal")],
+      [z("mc1"), z("mc2"), z("mc3"), z("mc4"), z("mc5")],
+      [z("trapezium"), z("trapezoid"), z("capitate"), z("hamate")],
+      [z("scaphoid"), z("lunate"), z("triquetrum"), z("pisiform")],
+      [d("Radius",2), d("Ulna",2)]
+    ],
+    bones:{
+      scaphoid: B("Scaphoid","proximal (wrist-side) row, on the thumb side","Proximal row. It articulates with the radius at the wrist joint. It is the most commonly fractured carpal (often from falling on an outstretched hand), causing pain in the anatomical snuffbox."),
+      lunate: B("Lunate","proximal row, second from the thumb side","Proximal row. Together with the scaphoid, it articulates with the radius (radiocarpal joint)."),
+      triquetrum: B("Triquetrum","proximal row, third from the thumb side","Proximal row, toward the little-finger side."),
+      pisiform: B("Pisiform","proximal row, on the little-finger side","Proximal row. It is a sesamoid bone formed within the tendon of flexor carpi ulnaris."),
+      trapezium: B("Trapezium","distal row, right below the thumb's metacarpal","Distal row, at the base of the thumb. Mnemonic: trapez-<b>IUM</b> is by the th-<b>UM</b>-b!"),
+      trapezoid: B("Trapezoid","distal row, second from the thumb side","Distal row, between the trapezium and the capitate."),
+      capitate: B("Capitate","distal row, in the middle below metacarpal III","Distal row, in the center of the wrist. It is the largest carpal bone."),
+      hamate: B("Hamate","distal row, on the little-finger side","Distal row. It has a 'hook of hamate' projection on its palmar surface."),
+      mc1: B("Metacarpal I","metacarpals are numbered I (thumb) to V (little finger)","Belongs to the thumb. A Bennett's fracture is a fracture of its base and often needs surgical repair."),
+      mc2: B("Metacarpal II","metacarpals are numbered I (thumb) to V (little finger)","Belongs to the index finger. It has a base, shaft, and head."),
+      mc3: B("Metacarpal III","metacarpals are numbered I (thumb) to V (little finger)","Belongs to the middle finger."),
+      mc4: B("Metacarpal IV","metacarpals are numbered I (thumb) to V (little finger)","Belongs to the ring finger."),
+      mc5: B("Metacarpal V","metacarpals are numbered I (thumb) to V (little finger)","Belongs to the little finger. A boxer's fracture is a fracture of its neck."),
+      h_proximal: B("Proximal phalanx","'proximal' means closest to the palm","The finger bone closest to the palm. It articulates with the metacarpal head."),
+      h_middle: B("Middle phalanx","the middle one is in the middle!","Found in fingers 2–5 only. The thumb doesn't have one."),
+      h_distal: B("Distal phalanx","'distal' means farthest away, at the fingertip","The fingertip bone.")
+    }
+  },
+  foot: {
+    title:"🦶 Foot Zoom", face:"🐴", name:"Glitter Gallop",
+    left:"👣 Great-toe side (medial)", right:"Little-toe side (lateral)", src:TF,
+    general:"<b>Phalanges:</b> The great toe has 2 (proximal and distal). Toes 2–5 have 3. The <b>tibia and fibula</b> sit on top of the talus at the ankle joint.",
+    regions:{"🔍 Hindfoot":"talus","🔍 Midfoot":"navicular","🔍 Forefoot":"mt3"},
+    rows:[
+      [S(), z("f_distal"), d("Distal"), d("Distal"), d("Distal")],
+      [d("Distal"), z("f_middle"), d("Middle"), d("Middle"), d("Middle")],
+      [d("Proximal"), z("f_proximal"), d("Proximal"), d("Proximal"), d("Proximal")],
+      [z("mt1"), z("mt2"), z("mt3"), z("mt4"), z("mt5")],
+      [z("medcun"), z("intcun"), z("latcun"), z("cuboid",2)],
+      [z("navicular",3), S(2)],
+      [z("talus",3), S(2)],
+      [S(1), z("calcaneus",4)]
+    ],
+    bones:{
+      talus: B("Talus","the most superior tarsal, in the hindfoot behind the navicular","It transmits body weight from the tibia to the foot. It forms the ankle joint (above), subtalar joint (below), and talonavicular joint (front). No muscles attach to it, so it has a high risk of avascular necrosis."),
+      calcaneus: B("Calcaneus","the largest tarsal, at the very back (heel)","The heel bone and the largest tarsal. The Achilles tendon attaches to the calcaneal tuberosity."),
+      navicular: B("Navicular","the boat-shaped bone on the medial side, between the talus and cuneiforms","Boat-shaped. It articulates with the talus (behind), the 3 cuneiforms (in front), and the cuboid (laterally)."),
+      cuboid: B("Cuboid","lateral, behind metatarsals IV and V","Cube-shaped and the most lateral tarsal. Its plantar surface has a groove for the fibularis longus tendon."),
+      medcun: B("Medial cuneiform","the wedge behind metatarsal I","Wedge-shaped. It is an attachment point for tibialis anterior, part of tibialis posterior, and fibularis longus."),
+      intcun: B("Intermediate cuneiform","the wedge behind metatarsal II","Wedge-shaped. It helps form the transverse arch."),
+      latcun: B("Lateral cuneiform","the wedge behind metatarsal III","Wedge-shaped. It is an attachment point for flexor hallucis brevis."),
+      mt1: B("Metatarsal I","metatarsals are numbered I–V from medial (great toe) to lateral","Belongs to the great toe. It has a head, neck, shaft, and base."),
+      mt2: B("Metatarsal II","metatarsals are numbered I–V from medial to lateral","Stress fractures are common at the necks of metatarsals II and III."),
+      mt3: B("Metatarsal III","metatarsals are numbered I–V from medial to lateral","Stress fractures are common at its neck in athletes."),
+      mt4: B("Metatarsal IV","metatarsals are numbered I–V from medial to lateral","It sits in front of the cuboid."),
+      mt5: B("Metatarsal V","metatarsals are numbered I–V from medial to lateral","Violent inversion can let fibularis brevis avulse (tear off) its base."),
+      f_proximal: B("Proximal phalanx","'proximal' means closest to the metatarsals","It articulates with the metatarsal head at the metatarsophalangeal joint."),
+      f_middle: B("Middle phalanx","the middle one is in the middle!","Found in toes 2–5. The great toe doesn't have one."),
+      f_distal: B("Distal phalanx","'distal' means at the tip of the toe","The tip-of-the-toe bone.")
+    }
+  }
+};
+
+/* ---------- lab engine ---------- */
+const labState = {}, zoomLv = {};
+function labHTML(key){
+  const c = LABS[key];
+  const regionBtns = Object.entries(c.regions).map(([t,id])=>`<button class="btn small" onclick="zoomTo('${key}','${id}')">${t}</button>`).join('');
+  return `
+  <div class="mascot"><span class="face">${c.face}</span><div><b>${c.name}:</b> Drag each label onto the right bone (or tap a label, then tap a bone). Click any bone to see its facts! Use the zoom buttons to get a closer look.</div></div>
+  <div class="scorebar"><b id="${key}Score"></b><button class="btn reset" onclick="buildLab('${key}')">🔄 Reset ${c.title.split(' ')[1]} Test</button></div>
+  <div class="lab">
+    <div>
+      <div class="zoom-controls">
+        <button class="btn small" onclick="setZoom('${key}',zoomLv['${key}']+0.3)">➕ Zoom in</button>
+        <button class="btn small" onclick="setZoom('${key}',zoomLv['${key}']-0.3)">➖ Zoom out</button>
+        <button class="btn small" onclick="setZoom('${key}',1)">🖼️ Fit</button>
+        <span id="${key}ZoomLbl" class="note"></span>
+      </div>
+      <div class="zoom-controls">${regionBtns}</div>
+      <div class="stage" id="${key}Stage"><div class="diagram" id="${key}Diagram"></div></div>
+      <p class="note">Simplified schematic for studying, not to scale.</p>
+    </div>
+    <div>
+      <h3>🏷️ Labels</h3>
+      <div class="bank" id="${key}Bank"></div>
+      <div class="feedback" id="${key}Msg"></div>
+      <div class="facts" id="${key}Facts"></div>
+    </div>
+  </div>`;
+}
+
+function buildLab(key){
+  const cfg = LABS[key], diag = $(key+'Diagram'), bank = $(key+'Bank');
+  const L = labState[key] = {placed:0,total:0,mistakes:0,selected:null};
+  diag.innerHTML = `<div class="orient"><span>${cfg.left}</span><span>${cfg.right}</span></div>`;
+  bank.innerHTML = ''; $(key+'Msg').textContent = ''; $(key+'Msg').className = 'feedback';
+  $(key+'Facts').innerHTML = '🔍 Click any bone to see its facts!';
+
+  cfg.rows.forEach(row=>{
+    const r = document.createElement('div'); r.className = 'row';
+    row.forEach(c=>{
+      const el = document.createElement('div'); el.style.flex = c.f;
+      if(c.s){ el.className = 'spacer'; }
+      else if(c.d){ el.className = 'b'; el.textContent = c.d; el.onclick = ()=>{ $(key+'Facts').innerHTML = cfg.general; }; }
+      else {
+        el.className = 'b zone'; el.dataset.id = c.z; el.textContent = '?'; L.total++;
+        el.addEventListener('dragover', e=>{ e.preventDefault(); el.classList.add('hover'); });
+        el.addEventListener('dragleave', ()=>el.classList.remove('hover'));
+        el.addEventListener('drop', e=>{ e.preventDefault(); el.classList.remove('hover'); attempt(key, e.dataTransfer.getData('text/plain'), el); });
+        el.onclick = ()=>{
+          if(el.classList.contains('correct')) showFacts(key, c.z);
+          else if(L.selected) attempt(key, L.selected, el);
+          else say(key, 'bad', '💜 Pick a label first, then tap a bone!');
+        };
+      }
+      r.appendChild(el);
+    });
+    diag.appendChild(r);
+  });
+
+  shuffle(Object.keys(cfg.bones)).forEach(id=>{
+    const chip = document.createElement('span');
+    chip.className = 'chip'; chip.draggable = true; chip.dataset.id = id; chip.textContent = cfg.bones[id].label;
+    chip.addEventListener('dragstart', e=>e.dataTransfer.setData('text/plain', id));
+    chip.onclick = ()=>{
+      bank.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));
+      if(L.selected===id){ L.selected = null; } else { L.selected = id; chip.classList.add('selected'); }
+    };
+    bank.appendChild(chip);
+  });
+  setZoom(key, 1); updateLab(key);
+}
+
+function attempt(key, id, zone){
+  const cfg = LABS[key], L = labState[key];
+  if(!cfg.bones[id] || zone.classList.contains('correct')) return;
+  if(zone.dataset.id === id){
+    zone.classList.add('correct'); zone.textContent = cfg.bones[id].label;
+    const chip = $(key+'Bank').querySelector(`[data-id="${id}"]`); if(chip) chip.remove();
+    L.placed++; say(key, 'good', `${pick(CHEERS)} That's the ${cfg.bones[id].label}!`); showFacts(key, id);
+  } else {
+    L.mistakes++; zone.classList.remove('shake'); void zone.offsetWidth; zone.classList.add('shake');
+    say(key, 'bad', `${pick(OOPS)} That spot isn't the ${cfg.bones[id].label}. Hint: ${cfg.bones[id].hint}. Try again!`);
+  }
+  L.selected = null; $(key+'Bank').querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
+  updateLab(key);
+}
+
+function say(key, kind, msg){ const m = $(key+'Msg'); m.className = 'feedback '+kind; m.textContent = msg; }
+function showFacts(key, id){ const b = LABS[key].bones[id]; $(key+'Facts').innerHTML = `<b>🦴 ${b.label}</b><br>${b.info}<div class="src">📚 ${LABS[key].src}</div>`; }
+function updateLab(key){
+  const L = labState[key];
+  $(key+'Score').textContent = `🏷️ ${L.placed}/${L.total} placed • ${L.mistakes} oopsie${L.mistakes===1?'':'s'}`;
+  if(L.placed===L.total) say(key, 'good', `🎉🌈 You labeled every bone with only ${L.mistakes} oopsie${L.mistakes===1?'':'s'}! Press Reset to practice again!`);
+}
+
+/* ---------- zoom ---------- */
+function setZoom(key, v){
+  zoomLv[key] = Math.min(2.6, Math.max(0.7, v));
+  $(key+'Diagram').style.fontSize = zoomLv[key]+'rem';
+  $(key+'ZoomLbl').textContent = Math.round(zoomLv[key]*100)+'%';
+}
+function zoomTo(key, id){
+  setZoom(key, 2.2);
+  setTimeout(()=>{
+    const el = $(key+'Diagram').querySelector(`[data-id="${id}"]`), st = $(key+'Stage');
+    if(el) st.scrollTo({left: el.offsetLeft - st.clientWidth/2 + el.offsetWidth/2, top: el.offsetTop - st.clientHeight/2 + el.offsetHeight/2, behavior: 'smooth'});
+  }, 320);
+}
+
+/* ---------- tabs & reset ---------- */
+function showTab(t){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('active', s.id===t));
+  document.querySelectorAll('nav button[data-tab]').forEach(b=>b.classList.toggle('active', b.dataset.tab===t));
+}
+document.querySelectorAll('nav button[data-tab]').forEach(b=>b.onclick = ()=>showTab(b.dataset.tab));
+function resetAll(){ buildQuiz('types'); buildQuiz('features'); buildLab('hand'); buildLab('foot'); }
+$('resetAll').onclick = ()=>{ if(confirm('Reset ALL tests and start fresh? 🦄')) resetAll(); };
+
+/* ---------- start ---------- */
+$('hand').innerHTML = labHTML('hand');
+$('foot').innerHTML = labHTML('foot');
+resetAll();
+</script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
